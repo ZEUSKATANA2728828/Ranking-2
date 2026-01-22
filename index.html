@@ -74,13 +74,13 @@
             color: white;
         }
 
-        .btn-warning {
-            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        .btn-danger {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
             color: white;
         }
 
-        .btn-danger {
-            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        .btn-info {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
             color: white;
         }
 
@@ -96,8 +96,12 @@
             margin-bottom: 20px;
         }
 
-        .hidden {
+        .page {
             display: none;
+        }
+
+        .page.active {
+            display: block;
         }
 
         .ranking-item {
@@ -107,6 +111,12 @@
             background: #f5f5f5;
             border-radius: 10px;
             margin-bottom: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .rank-number {
@@ -131,6 +141,12 @@
             font-size: 0.9em;
         }
 
+        .rank-kills {
+            color: #f5576c;
+            font-size: 0.85em;
+            margin-top: 3px;
+        }
+
         .form-group {
             margin-bottom: 20px;
         }
@@ -142,69 +158,12 @@
             color: #333;
         }
 
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
+        .form-group input {
             width: 100%;
             padding: 12px;
             border: 2px solid #e0e0e0;
             border-radius: 8px;
             font-size: 1em;
-        }
-
-        .form-group textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        .upload-area {
-            border: 2px dashed #667eea;
-            border-radius: 10px;
-            padding: 30px;
-            text-align: center;
-            cursor: pointer;
-            background: #f8f9ff;
-        }
-
-        .upload-area:hover {
-            background: #f0f2ff;
-        }
-
-        .denuncia-item {
-            background: #f5f5f5;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            border-left: 4px solid #667eea;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9em;
-            font-weight: bold;
-            margin-top: 10px;
-        }
-
-        .status-pendente {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .status-analisando {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-
-        .status-resolvida {
-            background: #d4edda;
-            color: #155724;
-        }
-
-        .login-form {
-            max-width: 400px;
-            margin: 0 auto;
         }
 
         .admin-panel {
@@ -237,6 +196,11 @@
             margin-bottom: 10px;
         }
 
+        .player-stats {
+            font-size: 0.9em;
+            color: #666;
+        }
+
         .edit-controls {
             display: flex;
             gap: 10px;
@@ -252,21 +216,104 @@
             font-weight: bold;
         }
 
-        .success-message {
-            background: #d4edda;
-            color: #155724;
-            padding: 15px;
+        .medal {
+            font-size: 1.3em;
+            margin-right: 5px;
+        }
+
+        .live-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #38ef7d;
+            border-radius: 50%;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .update-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #38ef7d;
+            color: white;
+            padding: 15px 25px;
             border-radius: 10px;
-            margin-bottom: 20px;
-            text-align: center;
             font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            animation: slideIn 0.3s ease;
+            z-index: 1000;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(400px); }
+            to { transform: translateX(0); }
+        }
+
+        .info-section {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #667eea;
+            margin-bottom: 20px;
+        }
+
+        .info-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .info-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-section li {
+            padding: 8px 0;
+            color: #555;
+        }
+
+        .info-section li:before {
+            content: "✔️ ";
+            margin-right: 8px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-group input {
+            flex: 1;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+        }
+
+        .input-group input[type="number"] {
+            width: 100px;
+        }
+
+        .debug-info {
+            background: #fff3cd;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            text-align: center;
+            color: #856404;
         }
     </style>
 </head>
 <body>
     <div class="container">
         <!-- Página Inicial -->
-        <div id="home-page">
+        <div id="home" class="page active">
             <div class="header">
                 <h1>🌐 ECHO SQUAD</h1>
                 <p>Sistema Oficial do Servidor</p>
@@ -276,322 +323,275 @@
                 <button class="btn btn-primary" onclick="showPage('ranking')">
                     🏆 Ranking de Jogadores
                 </button>
-                <button class="btn btn-success" onclick="showPage('denuncia')">
-                    📢 Fazer Denúncia
-                </button>
-                <button class="btn btn-warning" onclick="showPage('minhas-denuncias')">
-                    📋 Minhas Denúncias
-                </button>
                 <button class="btn btn-danger" onclick="showPage('login')">
                     🔒 Painel ADM
                 </button>
             </div>
 
             <div class="card" style="text-align: center; color: #666;">
-                <p><strong>Echo Squad</strong></p>
-                <p style="font-size: 0.9em;">Sistema profissional para Minecraft</p>
+                <p><span class="live-indicator"></span><strong>Sistema em Tempo Real</strong></p>
+                <p style="font-size: 0.9em; margin-top: 5px;">Atualizações instantâneas</p>
+            </div>
+        </div>
+
+        <!-- Guia -->
+        <div id="guide" class="page">
+            <button class="btn back-btn" onclick="showPage('admin')">← Voltar ao Painel</button>
+            
+            <div class="header">
+                <h1>📖 Guia do ADM</h1>
+                <p>Como funciona o Painel Administrativo</p>
+            </div>
+
+            <div class="card">
+                <div class="info-section">
+                    <h3>🛠️ Painel ADM do Ranking</h3>
+                    <p style="color: #666; margin-bottom: 15px;">
+                        O Painel Administrativo do Ranking do Echo Squad foi criado para dar total controle à staff sobre o sistema competitivo do servidor, garantindo organização, justiça e transparência para todos os jogadores.
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h3>⚙️ Funções do Painel</h3>
+                    <ul>
+                        <li>Adicionar novos jogadores ao ranking</li>
+                        <li>Editar kills e pontuações</li>
+                        <li>Corrigir erros de forma rápida</li>
+                        <li>Atualizar o ranking em tempo real</li>
+                        <li>Organizar o sistema sem bagunça</li>
+                        <li>Evitar fraudes ou alterações indevidas</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>📱 100% Mobile</h3>
+                    <ul>
+                        <li>Faça edições direto pelo telefone</li>
+                        <li>Não dependa de computador</li>
+                        <li>Rapidez em ações importantes</li>
+                        <li>Trabalhe de qualquer lugar</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>🔒 Segurança</h3>
+                    <ul>
+                        <li>Apenas ADMs podem alterar dados</li>
+                        <li>Membros não têm acesso às ferramentas</li>
+                        <li>Informações do ranking preservadas</li>
+                        <li>Sistema sempre confiável</li>
+                    </ul>
+                </div>
+
+                <div class="info-section">
+                    <h3>⚡ Atualização em Tempo Real</h3>
+                    <p style="color: #666;">
+                        Toda modificação feita pelo ADM reflete automaticamente no ranking visível aos membros, mantendo o sistema sempre atualizado e transparente.
+                    </p>
+                </div>
+
+                <div class="info-section">
+                    <h3>🎯 Objetivo do Painel</h3>
+                    <ul>
+                        <li>Garantir justiça nas competições</li>
+                        <li>Evitar erros e bagunça</li>
+                        <li>Profissionalizar o servidor</li>
+                        <li>Facilitar o trabalho da staff</li>
+                        <li>Manter o ranking sempre confiável</li>
+                    </ul>
+                </div>
+
+                <button class="btn btn-primary" onclick="showPage('admin')">
+                    ← Voltar ao Painel ADM
+                </button>
             </div>
         </div>
 
         <!-- Ranking -->
-        <div id="ranking-page" class="hidden">
+        <div id="ranking" class="page">
             <button class="btn back-btn" onclick="showPage('home')">← Voltar</button>
             
             <div class="header">
                 <h1>🏆 Ranking</h1>
-                <p>Top jogadores do servidor</p>
+                <p><span class="live-indicator"></span>Atualização em tempo real</p>
             </div>
 
             <div class="card" id="ranking-list"></div>
         </div>
 
-        <!-- Fazer Denúncia -->
-        <div id="denuncia-page" class="hidden">
-            <button class="btn back-btn" onclick="showPage('home')">← Voltar</button>
-            
-            <div class="header">
-                <h1>📢 Denúncia</h1>
-                <p>Reporte problemas no servidor</p>
-            </div>
-
-            <div class="card">
-                <form id="denuncia-form" onsubmit="submitDenuncia(event)">
-                    <div class="form-group">
-                        <label>Seu Nome (Minecraft)</label>
-                        <input type="text" id="denunciante" required placeholder="Digite seu nickname">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Jogador Denunciado</label>
-                        <input type="text" id="denunciado" required placeholder="Nickname do jogador">
-                    </div>
-
-                    <div class="form-group">
-                        <label>Tipo de Infração</label>
-                        <select id="tipo-infracao" required>
-                            <option value="">Selecione...</option>
-                            <option value="hack">Hack/Trapaça</option>
-                            <option value="xingamento">Xingamento/Ofensa</option>
-                            <option value="grief">Grief/Destruição</option>
-                            <option value="roubo">Roubo</option>
-                            <option value="spam">Spam</option>
-                            <option value="outro">Outro</option>
-                        </select>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Descrição</label>
-                        <textarea id="descricao" required placeholder="Descreva o que aconteceu..."></textarea>
-                    </div>
-
-                    <div class="form-group">
-                        <label>Evidências (Opcional)</label>
-                        <div class="upload-area" onclick="document.getElementById('file-input').click()">
-                            <p>📷 Clique para adicionar imagens</p>
-                            <p style="font-size: 0.9em; color: #666; margin-top: 5px;">Da galeria do celular</p>
-                        </div>
-                        <input type="file" id="file-input" accept="image/*" multiple style="display: none;" onchange="handleFiles(this.files)">
-                        <div id="files-preview" style="margin-top: 10px;"></div>
-                    </div>
-
-                    <button type="submit" class="btn btn-danger">Enviar Denúncia</button>
-                </form>
-            </div>
-        </div>
-
-        <!-- Minhas Denúncias -->
-        <div id="minhas-denuncias-page" class="hidden">
-            <button class="btn back-btn" onclick="showPage('home')">← Voltar</button>
-            
-            <div class="header">
-                <h1>📋 Minhas Denúncias</h1>
-                <p>Acompanhe o status</p>
-            </div>
-
-            <div class="card" id="denuncias-list"></div>
-        </div>
-
-        <!-- Login ADM -->
-        <div id="login-page" class="hidden">
+        <!-- Login -->
+        <div id="login" class="page">
             <button class="btn back-btn" onclick="showPage('home')">← Voltar</button>
             
             <div class="header">
                 <h1>🔒 Painel ADM</h1>
-                <p>Acesso restrito</p>
+                <p>Acesso restrito aos administradores</p>
             </div>
 
-            <div class="card login-form">
-                <form onsubmit="login(event)">
-                    <div class="form-group">
-                        <label>Usuário</label>
-                        <input type="text" id="username" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Senha</label>
-                        <input type="password" id="password" required>
-                    </div>
-                    <button type="submit" class="btn btn-danger">Entrar</button>
-                </form>
+            <div class="card">
+                <div class="form-group">
+                    <label>Usuário</label>
+                    <input type="text" id="username" placeholder="Digite o usuário">
+                </div>
+                <div class="form-group">
+                    <label>Senha</label>
+                    <input type="password" id="password" placeholder="Digite a senha">
+                </div>
+                <button class="btn btn-danger" onclick="fazerLogin()">🔐 Entrar no Painel</button>
             </div>
         </div>
 
-        <!-- Painel ADM -->
-        <div id="admin-page" class="hidden">
-            <button class="btn back-btn" onclick="logout()">← Sair</button>
+        <!-- Admin -->
+        <div id="admin" class="page">
+            <button class="btn back-btn" onclick="fazerLogout()">← Sair</button>
             
             <div class="admin-panel">
                 <div class="admin-header">
                     <h2>🛠️ Painel Administrativo</h2>
-                    <p>Controle total do servidor</p>
+                    <p><span class="live-indicator"></span>Alterações em tempo real</p>
                 </div>
 
-                <button class="btn btn-primary" onclick="showAdminSection('ranking-edit')">
-                    🏆 Editar Ranking
+                <!-- Botão Como Funciona -->
+                <button class="btn btn-info" onclick="showPage('guide')" style="margin-bottom: 20px;">
+                    📖 Como Funciona o Painel ADM
                 </button>
-                <button class="btn btn-warning" onclick="showAdminSection('denuncias-admin')">
-                    📢 Gerenciar Denúncias
-                </button>
-            </div>
 
-            <!-- Editar Ranking -->
-            <div id="ranking-edit" class="hidden" style="margin-top: 20px;">
-                <div class="card">
-                    <h3 style="margin-bottom: 20px;">✏️ Editar Ranking</h3>
-                    <div id="admin-ranking-list"></div>
-                    <button class="btn btn-success" onclick="addNewPlayer()">+ Adicionar Jogador</button>
-                </div>
-            </div>
-
-            <!-- Denúncias Admin -->
-            <div id="denuncias-admin" class="hidden" style="margin-top: 20px;">
-                <div class="card">
-                    <h3 style="margin-bottom: 20px;">📢 Gerenciar Denúncias</h3>
-                    <div id="admin-denuncias-list"></div>
-                </div>
+                <h3 style="margin-bottom: 20px;">✏️ Gerenciar Jogadores</h3>
+                <div id="admin-ranking-list"></div>
+                <button class="btn btn-success" onclick="adicionarJogador()">+ Adicionar Jogador</button>
             </div>
         </div>
     </div>
 
     <script>
-        const state = {
-            currentPage: 'home',
-            players: [
-                { id: 1, name: 'Steve_Pro', score: 15420 },
-                { id: 2, name: 'Alex_Miner', score: 14850 },
-                { id: 3, name: 'Herobrine99', score: 13200 },
-                { id: 4, name: 'Enderman_BR', score: 12500 },
-                { id: 5, name: 'CreeperKing', score: 11800 }
-            ],
-            denuncias: [],
-            isAdmin: false,
-            uploadedFiles: []
-        };
-
-        function showPage(page) {
-            document.querySelectorAll('.container > div').forEach(el => el.classList.add('hidden'));
-            document.getElementById(page + '-page').classList.remove('hidden');
-            state.currentPage = page;
-
-            if (page === 'ranking') loadRanking();
-            if (page === 'minhas-denuncias') loadMinhasDenuncias();
-        }
-
-        function loadRanking() {
-            const list = document.getElementById('ranking-list');
-            const sorted = [...state.players].sort((a, b) => b.score - a.score);
-            
-            list.innerHTML = sorted.map((player, i) => `
-                <div class="ranking-item">
-                    <div class="rank-number">#${i + 1}</div>
-                    <div class="rank-info">
-                        <div class="rank-name">${player.name}</div>
-                        <div class="rank-score">${player.score.toLocaleString()} pontos</div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function handleFiles(files) {
-            state.uploadedFiles = Array.from(files);
-            const preview = document.getElementById('files-preview');
-            preview.innerHTML = `<p style="color: #667eea; font-weight: bold;">✅ ${files.length} arquivo(s) selecionado(s)</p>`;
-        }
-
-        function submitDenuncia(e) {
-            e.preventDefault();
-            
-            const denuncia = {
-                id: Date.now(),
-                denunciante: document.getElementById('denunciante').value,
-                denunciado: document.getElementById('denunciado').value,
-                tipo: document.getElementById('tipo-infracao').value,
-                descricao: document.getElementById('descricao').value,
-                files: state.uploadedFiles.length,
-                status: 'pendente',
-                data: new Date().toLocaleDateString('pt-BR')
-            };
-
-            state.denuncias.push(denuncia);
-            
-            alert('✅ Denúncia enviada com sucesso!\n\nAcompanhe o status em "Minhas Denúncias"');
-            document.getElementById('denuncia-form').reset();
-            state.uploadedFiles = [];
-            document.getElementById('files-preview').innerHTML = '';
-            showPage('home');
-        }
-
-        function loadMinhasDenuncias() {
-            const list = document.getElementById('denuncias-list');
-            
-            if (state.denuncias.length === 0) {
-                list.innerHTML = '<p style="text-align: center; color: #666;">Você ainda não fez nenhuma denúncia.</p>';
-                return;
+        const STORAGE_KEY = 'echo_squad_data';
+        
+        function loadData() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    return JSON.parse(saved);
+                }
+            } catch (e) {
+                console.error('Erro ao carregar dados:', e);
             }
-
-            list.innerHTML = state.denuncias.map(d => `
-                <div class="denuncia-item">
-                    <strong>${d.denunciado}</strong> - ${d.tipo}
-                    <p style="font-size: 0.9em; color: #666; margin-top: 5px;">${d.descricao}</p>
-                    <p style="font-size: 0.85em; color: #999; margin-top: 5px;">📅 ${d.data}</p>
-                    <span class="status-badge status-${d.status}">${d.status.toUpperCase()}</span>
-                </div>
-            `).join('');
+            
+            return {
+                players: [
+                    { id: 1, name: 'Otto', score: 0, kills: 0 },
+                    { id: 2, name: 'Vinicius', score: 0, kills: 0 },
+                    { id: 3, name: 'Emanuel', score: 0, kills: 0 },
+                    { id: 4, name: 'Antheus', score: 0, kills: 0 },
+                    { id: 5, name: 'Otavio', score: 0, kills: 0 },
+                    { id: 6, name: 'Victor', score: 0, kills: 0 },
+                    { id: 7, name: 'Sofia', score: 0, kills: 0 }
+                ],
+                lastUpdate: Date.now()
+            };
         }
 
-        function login(e) {
-            e.preventDefault();
-            const user = document.getElementById('username').value;
-            const pass = document.getElementById('password').value;
+        let gameData = loadData();
+
+        function saveData() {
+            gameData.lastUpdate = Date.now();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(gameData));
+            showNotification('✅ Atualizado em tempo real!');
+        }
+
+        function showNotification(msg) {
+            const notif = document.createElement('div');
+            notif.className = 'update-notification';
+            notif.textContent = msg;
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 2000);
+        }
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            
+            if (pageId === 'ranking') carregarRanking();
+            if (pageId === 'admin') carregarAdminRanking();
+        }
+
+        function carregarRanking() {
+            gameData = loadData();
+            const list = document.getElementById('ranking-list');
+            const sorted = [...gameData.players].sort((a, b) => b.score - a.score);
+            
+            list.innerHTML = sorted.map((p, i) => {
+                let medal = '';
+                if (i === 0) medal = '<span class="medal">🥇</span>';
+                else if (i === 1) medal = '<span class="medal">🥈</span>';
+                else if (i === 2) medal = '<span class="medal">🥉</span>';
+                
+                return `
+                    <div class="ranking-item">
+                        <div class="rank-number">#${i + 1}</div>
+                        <div class="rank-info">
+                            <div class="rank-name">${medal}${p.name}</div>
+                            <div class="rank-score">${p.score.toLocaleString('pt-BR')} pontos</div>
+                            <div class="rank-kills">⚔️ ${p.kills} kills</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function fazerLogin() {
+            const user = document.getElementById('username').value.trim();
+            const pass = document.getElementById('password').value.trim();
+
+            console.log('Tentativa de login:', user, pass);
 
             if (user === 'admin' && pass === 'admin123') {
-                state.isAdmin = true;
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                showNotification('✅ Login realizado com sucesso!');
                 showPage('admin');
             } else {
-                alert('❌ Credenciais inválidas!');
+                alert('❌ Credenciais inválidas!\n\nUsuário: admin\nSenha: admin123');
             }
         }
 
-        function logout() {
-            state.isAdmin = false;
+        function fazerLogout() {
             showPage('home');
         }
 
-        function showAdminSection(section) {
-            document.getElementById('ranking-edit').classList.add('hidden');
-            document.getElementById('denuncias-admin').classList.add('hidden');
-            document.getElementById(section).classList.remove('hidden');
-
-            if (section === 'ranking-edit') loadAdminRanking();
-            if (section === 'denuncias-admin') loadAdminDenuncias();
-        }
-
-        function loadAdminRanking() {
+        function carregarAdminRanking() {
+            gameData = loadData();
             const list = document.getElementById('admin-ranking-list');
             
-            list.innerHTML = state.players.map(p => `
+            list.innerHTML = gameData.players.map(p => `
                 <div class="edit-player">
                     <div class="player-header">
-                        <strong>${p.name}</strong>
-                        <span>${p.score} pts</span>
+                        <strong style="font-size: 1.2em; color: #667eea;">${p.name}</strong>
+                        <div class="player-stats" style="font-size: 1em;">
+                            <span style="color: #667eea; font-weight: bold;">${p.score} pts</span> • 
+                            <span style="color: #f5576c; font-weight: bold;">⚔️ ${p.kills}</span>
+                        </div>
                     </div>
-                    <div class="edit-controls">
-                        <input type="text" id="name-${p.id}" value="${p.name}" style="flex: 1; padding: 8px; border-radius: 6px; border: 1px solid #ddd;">
-                        <input type="number" id="score-${p.id}" value="${p.score}" style="width: 100px; padding: 8px; border-radius: 6px; border: 1px solid #ddd;">
-                    </div>
-                    <div class="edit-controls" style="margin-top: 10px;">
-                        <button class="small-btn" style="background: #667eea; color: white; flex: 1;" onclick="updatePlayer(${p.id})">Salvar</button>
-                        <button class="small-btn" style="background: #f5576c; color: white;" onclick="deletePlayer(${p.id})">Excluir</button>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function updatePlayer(id) {
-            const player = state.players.find(p => p.id === id);
-            player.name = document.getElementById(`name-${id}`).value;
-            player.score = parseInt(document.getElementById(`score-${id}`).value);
-            alert('✅ Jogador atualizado!');
-            loadAdminRanking();
-        }
-
-        function deletePlayer(id) {
-            if (confirm('Tem certeza que deseja excluir este jogador?')) {
-                state.players = state.players.filter(p => p.id !== id);
-                alert('✅ Jogador removido!');
-                loadAdminRanking();
-            }
-        }
-
-        function addNewPlayer() {
-            const name = prompt('Nome do jogador:');
-            if (!name) return;
-            
-            const score = parseInt(prompt('Pontuação inicial:') || 0);
-            
-            state.players.push({
-                id: Date.now(),
-                name: name,
-                score: score
-            });
-            
-            alert('✅ Jogador adic
+                    
+                    <div style="background: #f8f9ff; padding: 15px; border-radius: 8px; margin-top: 10px;">
+                        <div class="form-group" style="margin-bottom: 15px;">
+                            <label style="font-size: 0.9em;">👤 Nome do Jogador</label>
+                            <input type="text" id="name-${p.id}" value="${p.name}" placeholder="Nome do jogador" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 1em;">
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px;">
+                            <div class="form-group" style="margin: 0;">
+                                <label style="font-size: 0.9em;">🎯 Pontos</label>
+                                <input type="number" id="score-${p.id}" value="${p.score}" placeholder="0" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 1em;">
+                            </div>
+                            <div class="form-group" style="margin: 0;">
+                                <label style="font-size: 0.9em;">⚔️ Kills</label>
+                                <input type="number" id="kills-${p.id}" value="${p.kills}" placeholder="0" style="width: 100%; padding: 10px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 1em;">
+                            </div>
+                        </div>
+                        
+                        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 10px;">
+                            <button class="btn btn-primary" onclick="atualizarJogador(${p.id})" style="margin: 0; padding: 12px; font-size: 1em;">
+                                💾 Salvar Alterações
+                            </button>
+                            <button class="btn btn-danger" onclick="excluirJogador(${p.id})" style="margin: 0; padding: 12px; font-size: 1em;">
+                             
